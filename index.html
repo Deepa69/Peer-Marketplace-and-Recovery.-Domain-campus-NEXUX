@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Campus Nexus - Peer Marketplace & Recovery</title>
+  <title>Campus Nexus - Peer Marketplace & Recovery + Chat</title>
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -11,7 +11,7 @@
   <div class="container">
     <header>
       <h1>🏫 Campus Nexus</h1>
-      <p>Peer Marketplace & Lost Recovery</p>
+      <p>Peer Marketplace & Recovery 💬 Real-time Chat</p>
     </header>
 
     <!-- Config Section -->
@@ -37,6 +37,7 @@
     <nav class="tabs">
       <button class="tab-btn active" onclick="showTab('marketplace')">Marketplace</button>
       <button class="tab-btn" onclick="showTab('recovery')">Recovery</button>
+      <button class="tab-btn" onclick="showTab('chat')">💬 Chat</button>
       <button class="tab-btn" onclick="showTab('map')">Map</button>
     </nav>
 
@@ -52,35 +53,62 @@
         </select>
         <input type="text" id="itemTitle" placeholder="Title">
         <input type="text" id="itemDesc" placeholder="Description">
-        <input type="number" id="itemPrice" placeholder="Price">
-        <input type="text" id="itemLocation" placeholder="Building/Zone">
+        <input type="number" id="itemPrice" placeholder="Price (0=FREE)">
+        <input type="text" id="itemLocation" placeholder="Building/Zone" list="campusZones">
+        <datalist id="campusZones">
+          <option value="Lib A"><option value="Eng Bldg"><option value="Cafeteria">
+          <option value="Dorm C"><option value="Lecture Hall">
+        </datalist>
         <select id="itemStatus">
           <option value="sell">For Sale</option>
           <option value="buy">Wanted</option>
+          <option value="lost">Lost</option>
+          <option value="found">Found</option>
         </select>
-        <button class="btn-primary" onclick="addItem()">Add Item</button>
+        <button class="btn-primary" onclick="addItem()">➕ Add Item</button>
       </div>
       <div class="search-section">
-        <input type="text" id="searchQuery" placeholder="Search title/category/location">
-        <select id="filterStatus"><option>All Status</option><option>sell</option><option>buy</option></select>
-        <select id="filterCategory"><option>All Categories</option><option>textbook</option><option>drafter</option><option>electronics</option></select>
+        <input type="text" id="searchQuery" placeholder="🔍 Search title/desc/location">
+        <select id="filterStatus">
+          <option>All Status</option><option>sell</option><option>buy</option><option>lost</option><option>found</option>
+        </select>
+        <select id="filterCategory">
+          <option>All Categories</option><option>textbook</option><option>drafter</option><option>electronics</option>
+        </select>
         <button onclick="filterItems()">Filter</button>
-        <button onclick="loadAllItems()">All</button>
+        <button onclick="loadAllItems()">All Items</button>
       </div>
       <div id="marketplaceList" class="listings-grid"></div>
     </section>
 
     <!-- Recovery Tab -->
     <section id="recovery" class="tab-content">
-      <h2>Lost & Found</h2>
-      <!-- Reuse add form with status lost/found -->
-      <p>Uses same add/filter (select lost/found).</p>
+      <h2>🔍 Lost & Found</h2>
+      <p>Items tagged lost/found auto-appear here. Use Marketplace form above (select Lost/Found).</p>
       <div id="recoveryList" class="listings-grid"></div>
+    </section>
+
+    <!-- NEW Chat Tab -->
+    <section id="chat" class="tab-content">
+      <h2>💬 Active Chats</h2>
+      <div id="chatList" class="listings-grid"></div>
+      
+      <!-- Chat Window -->
+      <div id="chatSection" class="chat-section" style="display:none;">
+        <h3 id="chatTitle">Select Chat</h3>
+        <input type="hidden" id="chatItemId">
+        <div id="chatMessages" class="chat-messages"></div>
+        <div class="chat-input-area">
+          <input type="text" id="chatInput" placeholder="Type message..." onkeypress="if(event.key==='Enter') sendChatMessage()">
+          <button class="btn-primary" onclick="sendChatMessage()">Send</button>
+        </div>
+      </div>
     </section>
 
     <!-- Map Tab -->
     <section id="map" class="tab-content">
-      <h2>Campus Map</h2>
+      <h2>🗺️ Campus Map</h2>
+      <p>Click pins to filter. Green=sell/buy, Red=lost.</p>
       <div id="campusMap" class="map-container"></div>
     </section>
   </div>
@@ -88,4 +116,3 @@
   <script src="script.js"></script>
 </body>
 </html>
-

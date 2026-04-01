@@ -1,39 +1,66 @@
-# 🏫 Campus Nexus: Peer Marketplace & Recovery
+# 🏫 Campus Nexus: Peer Marketplace & Recovery + 💬 Real-time Chat
 
-## Features
-- **Peer Marketplace**: Buy/sell used academic materials (textbooks, drafters, electronics)
-- **Lost & Found Recovery**: Post/report lost items, auto-match nearby
-- **Campus-Localized**: Filter by campus zones/buildings
-- **Search/Filter**: Category, location, price, status (sell/buy/lost/found)
-- **Safe Contact**: Mock SMS/email via EmailJS (free)
-- **Persist Data**: localStorage (offline, multi-session)
-- **Mock Map**: Visual campus pins
-- **Responsive**: Mobile/desktop
+## 🚀 New Features
+- **💬 Real-time Chat**: Click "Chat" on any listing → instant messaging room per item (localStorage sync)
+- Auto-polling (3s updates) – multi-tab/device "live" chat
+- Own messages right-aligned blue, others left gray
+- **Enhanced**: Lost/Found statuses, better forms/map, FREE items styling
 
-## Quick Start
-1. Open `campus_nexus/index.html` in browser (double-click or Live Server).
-2. Add test listings/users.
-3. Search/filter, message sellers.
-4. Data saves locally.
+## Features (Complete)
+- **Marketplace**: Buy/sell textbooks, drafters, electronics
+- **Lost & Found**: Auto-tab for lost/found items  
+- **Campus Map**: Clickable pins filter by location
+- **Search/Filter**: Title, category, status, location
+- **EmailJS Contact**: SMS via carrier (demo + real setup)
+- **localStorage**: Offline, multi-session persistence
+- **Responsive**: Mobile-first design
 
-## EmailJS Setup for Contact (Free, 2min)
-**Demo Mode**: Dummy values pre-filled (`service_abc123`, `template_xyz789`, `user_dummykey`) – "Init" button works (logs error console, no send).
-**Real SMS**:
-1. [emailjs.com](https://www.emailjs.com/) → Free signup Gmail/Outlook (2min).
-2. Create Service → **Service ID**.
-3. Template: "Campus Nexus: {{item_title}} ${{item.price || 'FREE'}} by {{seller}}. Msg: {{message}}" → **Template ID**.
-4. Account → **Public Key**.
-5. Paste in app → Init → Contact sends SMS!
+## Quick Start ✨
+1. **Open** `index.html` (double-click / Live Server)
+2. **Login** (local): Name + email  
+3. **Add Item**: Test listings (Lost/Found → Recovery tab)
+4. **Chat**: Click "💬 Chat" → Send messages (2nd tab sees live!)
+5. **Map**: Pins show items (green=sell, red=lost)
+6. **Contact**: EmailJS (dummy logs console, real SMS)
 
-**Carriers**: Edit script.js `toEmail` (e.g. `@txt.att.net` AT&T).
+## EmailJS Real SMS (2min FREE) 📱
+```
+Demo: Dummy keys → "Sent!" console log
+Real: 
+1. emailjs.com → Sign up Gmail/Outlook
+2. Services → New → Service ID  
+3. Email Templates → New → Template ID
+4. Account → Public Key
+5. Paste → Init → Contact sends SMS!
+```
+**Carriers**: Edit `contactSeller()` carriers map (script.js)
 
-## Customization
-- Add campus map zones in script.js `campusZones`.
-- Mock users/items editable.
-- Deploy: GitHub Pages/Netlify.
+## Customization 🔧
+```js
+// script.js
+campusZones.push('Your Building'); // Map
+// Add mock items[]
+```
 
-## Tech
-Vanilla HTML/CSS/JS + localStorage + EmailJS. No server needed!
+## Deploy Free 🚀
+- **GitHub Pages**: Settings → Pages → Deploy from main
+- **Netlify**: Drag folder / `npx netlify dev`
 
-**Test**: Add item → search → contact.
+## Tech Stack 🛠️
+✅ Vanilla HTML/CSS/JS  
+✅ localStorage (no server!)  
+✅ EmailJS CDN  
+✅ Responsive Grid/Flexbox  
+✅ Auto-sync polling  
 
+## Test Flow ✅
+```
+1️⃣ Login "Alice alice@test.com"
+2️⃣ Add "Lost Pen" → Recovery tab  
+3️⃣ Open 2nd browser tab → Login "Bob"
+4️⃣ Chat on "Lost Pen" → Live messages!
+5️⃣ Map pin → Filter "Lib A"  
+6️⃣ Contact → EmailJS
+```
+
+**Live Demo Ready!** 🎉
