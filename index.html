@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Campus Nexus - Peer Marketplace & Recovery</title>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🏫 Campus Nexus</h1>
+      <p>Peer Marketplace & Lost Recovery</p>
+    </header>
+
+    <!-- Config Section -->
+    <section class="config-section">
+      <h3>📧 EmailJS Config (for Contacts)</h3>
+      <input type="text" id="serviceId" placeholder="service_abc123" value="service_abc123">
+      <input type="text" id="templateId" placeholder="Template ID" value="template_xyz789">
+      <input type="text" id="publicKey" placeholder="Public Key" value="user_dummykey">
+      <button onclick="initEmailJS()">Init EmailJS</button>
+      <p><small>Dummy values OK for demo. Real: Get from emailjs.com</small></p>
+    </section>
+
+    <!-- Auth Sim -->
+    <section class="auth-section">
+      <h3>Login (Local)</h3>
+      <input type="text" id="userName" placeholder="Your Name">
+      <input type="email" id="userEmail" placeholder="Email">
+      <button class="btn-primary" onclick="setCurrentUser()">Login</button>
+      <span id="currentUser"></span>
+    </section>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" onclick="showTab('marketplace')">Marketplace</button>
+      <button class="tab-btn" onclick="showTab('recovery')">Recovery</button>
+      <button class="tab-btn" onclick="showTab('map')">Map</button>
+    </nav>
+
+    <!-- Marketplace Tab -->
+    <section id="marketplace" class="tab-content active">
+      <h2>Buy/Sell Items</h2>
+      <div class="form-section">
+        <h3>Add Listing</h3>
+        <select id="itemCategory">
+          <option value="textbook">Textbook</option>
+          <option value="drafter">Drafter</option>
+          <option value="electronics">Electronics</option>
+        </select>
+        <input type="text" id="itemTitle" placeholder="Title">
+        <input type="text" id="itemDesc" placeholder="Description">
+        <input type="number" id="itemPrice" placeholder="Price">
+        <input type="text" id="itemLocation" placeholder="Building/Zone">
+        <select id="itemStatus">
+          <option value="sell">For Sale</option>
+          <option value="buy">Wanted</option>
+        </select>
+        <button class="btn-primary" onclick="addItem()">Add Item</button>
+      </div>
+      <div class="search-section">
+        <input type="text" id="searchQuery" placeholder="Search title/category/location">
+        <select id="filterStatus"><option>All Status</option><option>sell</option><option>buy</option></select>
+        <select id="filterCategory"><option>All Categories</option><option>textbook</option><option>drafter</option><option>electronics</option></select>
+        <button onclick="filterItems()">Filter</button>
+        <button onclick="loadAllItems()">All</button>
+      </div>
+      <div id="marketplaceList" class="listings-grid"></div>
+    </section>
+
+    <!-- Recovery Tab -->
+    <section id="recovery" class="tab-content">
+      <h2>Lost & Found</h2>
+      <!-- Reuse add form with status lost/found -->
+      <p>Uses same add/filter (select lost/found).</p>
+      <div id="recoveryList" class="listings-grid"></div>
+    </section>
+
+    <!-- Map Tab -->
+    <section id="map" class="tab-content">
+      <h2>Campus Map</h2>
+      <div id="campusMap" class="map-container"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
